@@ -1,0 +1,11 @@
+disallowed-methods = [
+    { path = "std::thread::sleep", reason = "Use rx_api::Clock::sleep (or rx_testkit::ManualClock in tests) instead of bare blocking sleep." },
+    { path = "std::thread::sleep_ms", reason = "Use rx_api::Clock::sleep (or rx_testkit::ManualClock in tests) instead of bare blocking sleep." },
+    { path = "std::thread::park_timeout", reason = "Use rx_api::Clock::sleep (or rx_testkit::ManualClock in tests) instead of bare blocking sleep." },
+    { path = "std::thread::park_timeout_ms", reason = "Use rx_api::Clock::sleep (or rx_testkit::ManualClock in tests) instead of bare blocking sleep." },
+    { path = "tokio::time::sleep", reason = "Use rx_api::Clock::sleep (or rx_testkit::ManualClock in tests) instead of bare tokio sleep." },
+    { path = "tokio::time::sleep_until", reason = "Use rx_api::Clock::sleep (or rx_testkit::ManualClock in tests) instead of bare tokio sleep_until." },
+    { path = "tokio::time::interval", reason = "Use rx_api::Clock::sleep (or rx_testkit::ManualClock in tests) instead of bare tokio interval." },
+    { path = "tokio::time::interval_at", reason = "Use rx_api::Clock::sleep (or rx_testkit::ManualClock in tests) instead of bare tokio interval_at." },
+    { path = "std::panic::panic_any", reason = "Do not use std::panic::panic_any (untyped panic payload channel)." },
+]

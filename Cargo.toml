@@ -1,6 +1,87 @@
-[package]
-name = "rx"
+[workspace]
+resolver = "3"
+members = [
+    "xtask",
+    "crates/rx-ir",
+    "crates/rx-state",
+    "crates/rx-api",
+    "crates/rx-core",
+    "crates/rx-session",
+    "crates/rx-providers",
+    "crates/rx-platform",
+    "crates/rx-workspace",
+    "crates/rx-permissions",
+    "crates/rx-tools",
+    "crates/rx-cli",
+    "crates/rx-testkit",
+]
+default-members = ["crates/rx-cli"]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/YougLin-dev/rx"
 
-[dependencies]
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+unused_qualifications = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(loom)'] }
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+undocumented_unsafe_blocks = "deny"
+disallowed_methods = "deny"
+disallowed_types = "deny"
+disallowed_macros = "deny"
+incompatible_msrv = "deny"
+
+[workspace.dependencies]
+# Internal workspace crates
+rx-ir = { path = "crates/rx-ir" }
+rx-state = { path = "crates/rx-state" }
+rx-api = { path = "crates/rx-api" }
+rx-core = { path = "crates/rx-core" }
+rx-session = { path = "crates/rx-session" }
+rx-providers = { path = "crates/rx-providers" }
+rx-platform = { path = "crates/rx-platform" }
+rx-workspace = { path = "crates/rx-workspace" }
+rx-permissions = { path = "crates/rx-permissions" }
+rx-tools = { path = "crates/rx-tools" }
+rx-testkit = { path = "crates/rx-testkit" }
+
+# Pure core & serialization (no_std / WASM friendly)
+serde = { version = "1", default-features = false, features = ["derive", "alloc", "rc"] }
+serde_json = { version = "1", default-features = false, features = ["alloc", "raw_value"] }
+blake3 = { version = "1.8", default-features = false }
+thiserror = { version = "2", default-features = false }
+futures-core = { version = "0.3", default-features = false }
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+
+# Runtime, CLI & observability (adapters and composition root only)
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "signal", "net"] }
+clap = { version = "4.5", features = ["derive"] }
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+
+# Architecture gate & tooling (xtask only)
+toml = "1.2"
+syn = { version = "3", features = ["full", "visit", "parsing"] }
+proc-macro2 = { version = "1", features = ["span-locations"] }
+
+# Testing & verification
+proptest = { version = "1", default-features = false, features = ["std", "bit-set"] }
+assert_cmd = "2"
+predicates = "3"
+tempfile = "3"
+loom = { version = "0.7", features = ["futures"] }

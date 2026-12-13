@@ -1,0 +1,37 @@
+[package]
+name = "rx-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "rx"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+rx-api.workspace = true
+rx-core.workspace = true
+rx-ir.workspace = true
+rx-permissions.workspace = true
+rx-platform.workspace = true
+rx-providers.workspace = true
+rx-session.workspace = true
+rx-state.workspace = true
+rx-tools.workspace = true
+rx-workspace.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+assert_cmd.workspace = true
+predicates.workspace = true
+tempfile.workspace = true

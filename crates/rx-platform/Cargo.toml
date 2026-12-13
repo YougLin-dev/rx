@@ -1,0 +1,37 @@
+[package]
+name = "rx-platform"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+# rx-platform is the ONLY workspace crate permitted to opt into localized `unsafe`
+# OS FFI blocks via `#[allow(unsafe_code)]` + mandatory `// SAFETY:` justification.
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+unused_qualifications = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(loom)'] }
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+undocumented_unsafe_blocks = "deny"
+disallowed_methods = "deny"
+disallowed_types = "deny"
+disallowed_macros = "deny"
+incompatible_msrv = "deny"
+
+[dependencies]
+rx-api = { workspace = true, features = ["host-staging"] }
+rx-ir.workspace = true
+thiserror.workspace = true
+tokio.workspace = true

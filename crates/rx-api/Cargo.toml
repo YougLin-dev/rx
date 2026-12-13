@@ -1,0 +1,32 @@
+[package]
+name = "rx-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+# Workspace-internal capability feature: ONLY `rx-permissions` and `rx-testkit` may enable
+# this feature. Standalone library builds compile with it disabled (Stage [5/8]), while
+# unified binary builds (`rx-cli`) enforce containment jointly via `cargo xtask check-arch`.
+ticket-minting = []
+# Workspace-internal capability feature: ONLY `rx-platform` and `rx-testkit` may enable
+# this feature. Standalone library builds compile with it disabled (Stage [5/8]), while
+# unified binary builds (`rx-cli`) enforce containment jointly via `cargo xtask check-arch`.
+host-staging = []
+
+[lints]
+workspace = true
+
+[dependencies]
+futures-core.workspace = true
+rx-ir.workspace = true
+rx-state.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(loom)'.dependencies]
+loom.workspace = true

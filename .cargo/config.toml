@@ -1,0 +1,11 @@
+[alias]
+xtask = "run --locked --package xtask --"
+
+[build]
+rustc-wrapper = ""
+rustc-workspace-wrapper = ""
+rustflags = ""
+rustdocflags = ""
+
+[target.'cfg(all())']
+rustflags = ""
